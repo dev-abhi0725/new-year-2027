@@ -15,13 +15,7 @@
         // DATE MODE
         // ==========================================
 
-        // false = use the visitor's actual local date and time.
-        // true  = use the simulated test date below.
-
         const TEST_DATE_MODE = true;
-
-        // TEST DATE: December 31, 2026, at 11:59:50 PM.
-        // Change TEST_DATE_MODE to true to test the countdown.
         const TEST_DATE = new Date(2026, 11, 31, 23, 59, 50);
 
         function getCurrentStartDate() {
@@ -60,6 +54,23 @@
         let visitorName = "";
         let countdownInterval = null;
         let giftOpened = false;
+
+        // ----------------------------------
+        // PERSONALIZED GREETING
+        // ----------------------------------
+
+        function getGreetingName(name) {
+            const wishModule = window.NewYearWishes;
+
+            if (
+                wishModule &&
+                typeof wishModule.getGreetingName === "function"
+            ) {
+                return wishModule.getGreetingName(name);
+            }
+
+            return name;
+        }
 
         // ----------------------------------
         // SCREEN MANAGEMENT
@@ -371,7 +382,7 @@
 
             if (celebrationHeading) {
                 celebrationHeading.textContent =
-                    `Happy New Year, ${visitorName}!`;
+                    `Happy New Year, ${getGreetingName(visitorName)}!`;
             }
 
             if (gsap && !prefersReducedMotion) {
@@ -440,16 +451,12 @@
                 );
 
                 if (now >= targetDate) {
-                    // January 1 or later: celebrate immediately.
                     showCelebration();
 
                 } else if (now >= countdownStart) {
-                    // Final 10 seconds: start countdown.
                     startCountdown(now);
 
                 } else {
-                    // Before 11:59:50 PM on December 31:
-                    // wait on the countdown screen until the final 10 seconds.
                     startCountdown(now);
                 }
             });
@@ -484,6 +491,19 @@
             return fallbackWishes[
                 Math.floor(Math.random() * fallbackWishes.length)
             ];
+        }
+
+        function getPersonalizedWish(name) {
+            const wishModule = window.NewYearWishes;
+
+            if (
+                wishModule &&
+                typeof wishModule.getWishForName === "function"
+            ) {
+                return wishModule.getWishForName(name);
+            }
+
+            return getRandomWish();
         }
 
         // ----------------------------------
@@ -577,10 +597,10 @@
 
                 if (celebrationHeading) {
                     celebrationHeading.textContent =
-                        `Happy New Year, ${visitorName}!`;
+                        `Happy New Year, ${getGreetingName(visitorName)}!`;
                 }
 
-                const wish = getRandomWish();
+                const wish = getPersonalizedWish(visitorName);
 
                 if (wishText) {
                     wishText.replaceChildren();
@@ -610,8 +630,6 @@
                             giftContainer.hidden = true;
                             greetingCard.hidden = false;
 
-                            // Fade and lift the paper.
-                            // No scale animation: keeps dimensions stable.
                             gsap.fromTo(greetingCard,
                                 {
                                     autoAlpha: 0,
