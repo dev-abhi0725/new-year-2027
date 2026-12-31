@@ -1,37 +1,200 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="theme-color" content="#100B18">
-    <meta name="description" content="Celebrate 2027 with a personalized New Year surprise!">
-
+    <meta name="theme-color" content="#100719">
+    <meta name="description" content="A personalized New Year 2027 celebration.">
     <title>Happy New Year 2027 ✨</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Italianno&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
+<div class="app-shell">
 
-    <main id="app">
-        <h1 class="welcome-title">✨ Welcome to 2027 ✨</h1>
-        <p class="welcome-title">A New Beginning Awaits...</p>
+    <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+    <div class="ambient-glow" aria-hidden="true"></div>
+    <div class="floating-particles" aria-hidden="true"></div>
+
+    <button class="sound-toggle is-on" id="sound-toggle"
+        type="button" aria-label="Turn sound off" aria-pressed="true">
+        <span class="sound-icon" aria-hidden="true">♪</span>
+        <span class="sound-label">Sound On</span>
+    </button>
+
+    <!-- SCREEN 1: WELCOME -->
+    <main id="app" class="welcome-screen">
+        <div class="welcome-content">
+            <p class="welcome-kicker">✦ A NEW CHAPTER BEGINS ✦</p>
+
+            <div class="title-stage">
+                <span class="sparkle sparkle--left">✦</span>
+                <h1 class="welcome-title">
+                    <span class="title-line">Welcome to</span>
+                    <span class="title-year">2027</span>
+                </h1>
+                <span class="sparkle sparkle--right">✧</span>
+            </div>
+
+            <p class="welcome-subtitle">A New Beginning Awaits...</p>
+
+            <div class="loading-status">
+                <span class="loading-dot"></span>
+                <span>Preparing your celebration...</span>
+            </div>
+        </div>
     </main>
 
-    
-<!-- GSAP Core -->
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <!-- SCREEN 2: NAME -->
+    <section id="name-screen" class="name-screen" hidden>
+        <div class="name-content">
+            <p class="welcome-kicker">✦ YOUR PERSONAL NEW YEAR SURPRISE ✦</p>
+            <h2 id="name-heading">Before we begin...</h2>
+            <p class="name-description">
+                Tell us your name to make this celebration special.
+            </p>
 
-<!-- GSAP SplitText Plugin -->
+            <form id="name-form" class="name-form">
+                <label for="visitor-name">What should we call you?</label>
+
+                <input type="text" id="visitor-name" name="visitorName"
+                    placeholder="Enter your name..." autocomplete="given-name"
+                    maxlength="40" required>
+
+                <p id="name-error" class="name-error" role="alert" hidden>
+                    Please enter your name.
+                </p>
+
+                <button type="submit" id="continue-button" class="primary-button">
+                    Continue <span aria-hidden="true">→</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- SCREEN 3: COUNTDOWN -->
+    <section id="countdown-screen" class="countdown-screen" hidden>
+        <div class="countdown-content">
+            <p class="welcome-kicker">✦ THE MAGIC IS ALMOST HERE ✦</p>
+
+            <h2 id="countdown-heading">
+                Get Ready, <span id="countdown-name"></span>!
+            </h2>
+
+            <p class="countdown-description">
+                A brand-new year is just around the corner.
+            </p>
+
+            <div class="countdown-timer" id="countdown-timer" role="timer">
+                <div class="countdown-unit">
+                    <span id="countdown-days">00</span><small>Days</small>
+                </div>
+                <div class="countdown-unit">
+                    <span id="countdown-hours">00</span><small>Hours</small>
+                </div>
+                <div class="countdown-unit">
+                    <span id="countdown-minutes">00</span><small>Minutes</small>
+                </div>
+                <div class="countdown-unit">
+                    <span id="countdown-seconds">00</span><small>Seconds</small>
+                </div>
+            </div>
+
+            <p class="countdown-message">2027 is waiting for you ✨</p>
+        </div>
+    </section>
+
+    <!-- SCREEN 4: CELEBRATION -->
+    <section id="celebration-screen" class="celebration-screen" hidden>
+        <div class="celebration-content">
+
+            <p class="welcome-kicker celebration-kicker">
+                ✦ A NEW BEGINNING ✦
+            </p>
+
+            <div class="gift-container" id="gift-container">
+                <button type="button" id="gift-button" class="gift-button"
+                    aria-label="Open your New Year gift">
+                    🎁
+                </button>
+                <p>Something special awaits you...</p>
+                <span class="gift-caption">A little surprise, just for you</span>
+            </div>
+
+            <!-- LETTER REVEAL -->
+            <div class="letter-scene" id="greeting-card" hidden>
+
+                <div class="envelope" aria-hidden="true">
+                    <div class="envelope-back"></div>
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-front"></div>
+                </div>
+
+                <article class="letter-paper">
+
+                    <div class="paper-inner-border"></div>
+
+                    <span class="paper-corner corner-top-left">❧</span>
+                    <span class="paper-corner corner-top-right">❧</span>
+                    <span class="paper-corner corner-bottom-left">❧</span>
+                    <span class="paper-corner corner-bottom-right">❧</span>
+
+                    <div class="letter-content">
+
+                        <div class="letter-emblem">✧</div>
+
+                        <p class="greeting-kicker">A NEW BEGINNING</p>
+
+                        <div class="letter-divider">
+                            <span></span> ✦ <span></span>
+                        </div>
+
+                        <p class="letter-subtitle">A MESSAGE JUST FOR YOU</p>
+
+                        <h2 id="celebration-heading">
+                            Happy New Year!
+                        </h2>
+
+                        <div class="heading-underline"></div>
+
+                        <p id="wish-text" class="wish-text">
+                            Your special New Year wish will appear here.
+                        </p>
+
+                        <p class="greeting-signature">
+                            With warm wishes for you.
+                        </p>
+
+                    </div>
+
+                    <div class="wax-seal" aria-hidden="true">
+                        <span>✦</span>
+                    </div>
+                </article>
+
+                <div class="letter-flower flower-one" aria-hidden="true">✿</div>
+                <div class="letter-flower flower-two" aria-hidden="true">✿</div>
+
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
 
-<!-- Project JavaScript -->
 <script src="js/wishes.js"></script>
 <script src="js/fireworks.js"></script>
+<script src="js/audio.js"></script>
 <script src="js/main.js"></script>
-
 
 </body>
 </html>
