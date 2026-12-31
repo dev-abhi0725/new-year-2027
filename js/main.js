@@ -18,7 +18,7 @@
         // false = use the visitor's actual local date and time.
         // true  = use the simulated test date below.
 
-        const TEST_DATE_MODE = false;
+        const TEST_DATE_MODE = true;
 
         // TEST DATE: December 31, 2026, at 11:59:50 PM.
         // Change TEST_DATE_MODE to true to test the countdown.
