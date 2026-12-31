@@ -15,7 +15,7 @@
         // DATE MODE
         // ==========================================
 
-        const TEST_DATE_MODE = true;
+        const TEST_DATE_MODE = false;
         const TEST_DATE = new Date(2026, 11, 31, 23, 59, 50);
 
         function getCurrentStartDate() {
